@@ -63,7 +63,6 @@ sudo apt install gnome-firmware -y
 sudo apt install btop mc curl git build-essential acpi unzip -y
 sudo apt install webp-pixbuf-loader -y # Install webp support
 sudo DEBIAN_FRONTEND=noninteractive apt install steam ttf-mscorefonts-installer -y
-sudo apt install guvcview cheese -y
 sudo apt install vlc -y
 echo "Installing msttcorefonts"
 sudo DEBIAN_FRONTEND=noninteractive apt install msttcorefonts -y
@@ -86,6 +85,15 @@ sudo apt install hfsprogs hfsplus hfsutils -y # install tools to read MacOS form
 echo "Installing GIMP..."
 sudo apt install gimp gimp-help-$GIMPLANG -y
 sudo apt install klavaro -y
+
+# Mint release-specific packages, cheese is the name of the old GNOME webcam program, it's now gnome-snapshot
+if [[ "$distro" == "zena" ]]
+    then
+    sudo apt install guvcview cheese -y
+elif [[ "$distro" == "adrien" ]]
+    then
+    sudo apt install gnome-snapshot guvcview -y
+fi
 
 ### Extra Flatpak Software ###
 # Install OnlyOffice & extra programs
@@ -112,8 +120,15 @@ flatpak install net.nokyan.Resources -y
 
 ### check if this appears to be a laptop and if so install tlp and powertop ###
 if [ -d "/proc/acpi/button/lid" ]; then
-	sudo apt install tlp powertop-1.13 -y
-	sudo service enable tlp
+    if [[ "$distro" == "zena" ]]
+        then
+	    sudo apt install tlp powertop-1.13 -y
+	    sudo service enable tlp
+    elif [[ "$distro" == "adrien" ]]
+        then
+        sudo apt install tlp powertop -y
+	    sudo service enable tlp
+    fi
 fi
 
 ### Remove uvcdynctrl as it seems to sometimes create enormous (200GB+) log files ###
@@ -122,9 +137,13 @@ sudo apt autoremove -y
 
 ### Make a wallpaper directory ~/Pictures/Wallpaper and copy CR background to it ###
 ### then set it as the wallpaper ###
-mkdir ~/Pictures/Wallpaper
-cp *.jpg ~/Pictures/Wallpaper/.
-
+if [ -d "$HOME/Pictures/Wallpaper" ]; then
+    echo "Directory exists"
+else
+    echo "*** Copying wallpaper images to ~/Pictures/Wallpaper ***"
+    mkdir ~/Pictures/Wallpaper
+    cp *.jpg ~/Pictures/Wallpaper/.
+fi
 
 if [ "$envdesk" == "XFCE" ];
     then
