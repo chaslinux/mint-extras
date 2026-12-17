@@ -118,7 +118,7 @@ flatpak install org.godotengine.Godot -y
 flatpak install io.sourceforge.pysolfc.PySolFC -y
 flatpak install net.nokyan.Resources -y
 
-### check if this appears to be a laptop and if so install tlp and powertop ###
+### check if this appears to be a laptop and if so install tlp and powertop in 22.3, and powertop in 27 ###
 if [ -d "/proc/acpi/button/lid" ]; then
     if [[ "$distro" == "zena" ]]
         then
@@ -126,8 +126,7 @@ if [ -d "/proc/acpi/button/lid" ]; then
 	    sudo service enable tlp
     elif [[ "$distro" == "adrien" ]]
         then
-        sudo apt install tlp powertop -y
-	    sudo service enable tlp
+        sudo apt install powertop -y
     fi
 fi
 
